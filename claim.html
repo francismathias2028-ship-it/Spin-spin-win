@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Claim Prize</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+<h2>Claim Prize</h2>
+
+<div id="info"></div>
+
+<button onclick="claim()">Claim via WhatsApp</button>
+
+<script>
+
+const params=new URLSearchParams(location.search);
+
+const prize=params.get("prize");
+const phone=params.get("phone");
+
+document.getElementById("info").innerHTML=
+"Prize: "+prize+"<br>Phone: "+phone;
+
+function claim(){
+
+let message="Hello, I won "+prize+" with phone "+phone;
+
+window.open(
+"https://wa.me/?text="+encodeURIComponent(message)
+);
+
+}
+
+</script>
+
+</body>
+</html>
